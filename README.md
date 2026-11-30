@@ -18,3 +18,9 @@ Tersedia juga akun Agen Lapangan (`agen1` / `agen123`) untuk simulasi peran agen
 2. Buka **https://app.netlify.com/drop** di browser.
 3. Tarik dan lepaskan (*drag & drop*) folder hasil ekstrak (atau file `index.html`) ke halaman Netlify Drop.
 4. Situs langsung online dengan URL HTTPS yang bisa dibuka di HP maupun laptop.
+
+## Install di Android
+1. Buka URL aplikasi di Google Chrome.
+2. Tekan menu Chrome (⋮), lalu pilih **Install app** atau **Tambahkan ke layar utama**.
+3. Konfirmasi instalasi. SiPoktan akan muncul di layar utama dan berjalan dalam jendela aplikasi mandiri.
+4. Internet tetap diperlukan untuk pemindaian KTP Gemini dan sinkronisasi Supabase.
