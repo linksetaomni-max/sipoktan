@@ -1319,11 +1319,31 @@
 
         const parsed = JSON.parse(match[0]);
 
-        if (parsed.nik) document.getElementById('memberNik').value = parsed.nik.replace(/\D/g, '').slice(0, 16);
+        const scannedNik = parsed.nik ? String(parsed.nik).replace(/\D/g, '').slice(0, 16) : '';
+        if (scannedNik) document.getElementById('memberNik').value = scannedNik;
         if (parsed.nama) document.getElementById('memberName').value = parsed.nama;
         if (parsed.alamat) document.getElementById('memberAddress').value = parsed.alamat;
 
-        statusEl.textContent = 'Berhasil mengekstrak data e-KTP! Silakan periksa data lalu simpan.';
+        const matchedMember = scannedNik.length === 16
+          ? appState.members.find(m => m.nik === scannedNik)
+          : null;
+
+        if (matchedMember) {
+          document.getElementById('distGroupFilter').value = 'ALL';
+          document.getElementById('distSearchInput').value = scannedNik;
+          renderDistribusiTable();
+          switchTab('distribusi');
+          const row = document.getElementById(`dist-row-${scannedNik}`);
+          if (row) {
+            row.classList.add('bg-emerald-100');
+            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          statusEl.textContent = `NIK cocok dengan ${matchedMember.name}. Tabel pengambilan pupuk ditampilkan.`;
+        } else {
+          statusEl.textContent = scannedNik.length === 16
+            ? 'Berhasil mengekstrak data e-KTP. NIK belum terdaftar; silakan periksa data lalu simpan.'
+            : 'Berhasil mengekstrak data e-KTP, tetapi NIK belum valid. Silakan periksa data.';
+        }
       } catch (err) {
         statusEl.textContent = 'Gagal memindai KTP: ' + err.message;
       }
@@ -1541,7 +1561,7 @@
       tbody.innerHTML = appState.members.map((m, idx) => ({ m, idx }))
         .filter(({ m }) => (grp === 'ALL' || m.group === grp) && (m.name.toLowerCase().includes(q) || m.nik.includes(q)))
         .map(({ m, idx }) => `
-          <tr class="hover:bg-slate-50">
+          <tr id="dist-row-${escapeHtml(m.nik)}" class="hover:bg-slate-50">
             <td class="px-3 py-2.5 border-r border-slate-200">
               <div class="font-bold text-slate-800">${escapeHtml(m.name)}</div>
               <div class="text-[10px] text-slate-500">${escapeHtml(m.group)} • ${escapeHtml(m.nik)}</div>
